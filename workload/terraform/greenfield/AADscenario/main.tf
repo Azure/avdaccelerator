@@ -96,14 +96,15 @@ module "avm_res_desktopvirtualization_applicationgroup" {
 
 # Create Azure Virtual Desktop workspace
 module "avm_res_desktopvirtualization_workspace" {
-  source              = "Azure/avm-res-desktopvirtualization-workspace/azurerm"
-  version             = "0.1.2"
-  enable_telemetry    = var.enable_telemetry
-  resource_group_name = azurerm_resource_group.this.name
-  location            = azurerm_resource_group.this.location
-  description         = "${var.prefix} Workspace"
-  name                = "${var.workspace}-${var.prefix}-${var.environment}-${var.avdLocation}-01"
-  tags                = local.tags
+  source                                        = "Azure/avm-res-desktopvirtualization-workspace/azurerm"
+  version                                       = "0.2.0"
+  enable_telemetry                              = var.enable_telemetry
+  resource_group_name                           = azurerm_resource_group.this.name
+  virtual_desktop_workspace_resource_group_name = azurerm_resource_group.this.name
+  virtual_desktop_workspace_location            = azurerm_resource_group.this.location
+  virtual_desktop_workspace_name                = "${var.workspace}-${var.prefix}-${var.environment}-${var.avdLocation}-01"
+  virtual_desktop_workspace_description         = "${var.prefix} Workspace"
+  virtual_desktop_workspace_tags                = local.tags
 }
 
 resource "azurerm_virtual_desktop_workspace_application_group_association" "workappgrassoc" {
@@ -134,7 +135,7 @@ resource "azurerm_role_assignment" "new" {
 
 # This ensures we have unique CAF compliant names for our resources.
 module "naming" {
-  source  = "Azure/naming/azurerm"
+  source  = "Azure/avm-utl-naming/azure"
   version = "0.3.0"
 }
 
@@ -143,7 +144,7 @@ resource "azurerm_storage_account" "this" {
   account_replication_type = "ZRS"
   account_tier             = "Standard"
   location                 = azurerm_resource_group.this.location
-  name                     = module.naming.storage_account.name_unique
+  name                     = module.naming.names.storage_account.name_unique
   resource_group_name      = azurerm_resource_group.this.name
 }
 

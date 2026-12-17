@@ -377,7 +377,7 @@ resource "azurerm_role_assignment" "new" {
 
 # This ensures we have unique CAF compliant names for our resources.
 module "naming" {
-  source  = "Azure/naming/azurerm"
+  source  = "Azure/avm-utl-naming/azure"
   version = "0.3.0"
 }
 
@@ -386,7 +386,7 @@ resource "azurerm_storage_account" "this" {
   account_replication_type = "ZRS"
   account_tier             = "Standard"
   location                 = azurerm_resource_group.this.location
-  name                     = module.naming.storage_account.name_unique
+  name                     = module.naming.names.storage_account.name_unique
   resource_group_name      = azurerm_resource_group.this.name
 }
 
@@ -947,7 +947,7 @@ Version:
 
 ### <a name="module_naming"></a> [naming](#module\_naming)
 
-Source: Azure/naming/azurerm
+Source: Azure/avm-utl-naming/azure
 
 Version: 0.3.0
 
